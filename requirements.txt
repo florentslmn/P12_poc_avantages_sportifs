@@ -1,0 +1,8 @@
+pandas
+openpyxl
+requests
+python-dotenv
+sqlalchemy
+psycopg[binary]
+confluent-kafka
+great_expectations
