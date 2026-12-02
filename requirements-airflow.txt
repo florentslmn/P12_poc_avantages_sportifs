@@ -1,0 +1,5 @@
+pandas
+openpyxl
+requests
+psycopg[binary]
+great_expectations
