@@ -38,7 +38,7 @@ SELECT
         WHEN distance_m IS NULL     THEN NULL
         ELSE distance_m <= distance_max_m
     END                                                          AS trajet_coherent,
-    (distance_max_m IS NOT NULL AND distance_m <= distance_max_m) AS eligible_prime,
+    COALESCE(distance_max_m IS NOT NULL AND distance_m <= distance_max_m, FALSE) AS eligible_prime,
     CASE WHEN distance_max_m IS NOT NULL AND distance_m <= distance_max_m
          THEN ROUND(salaire_brut * taux_prime, 2) ELSE 0 END     AS montant_prime
 FROM trajets;
