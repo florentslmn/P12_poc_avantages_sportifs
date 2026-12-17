@@ -35,6 +35,10 @@ Le projet :
 ├── docker/
 │   ├── airflow.Dockerfile
 │   └── consumers.Dockerfile
+├── docs/
+│   ├── architecture.png           # Schéma d'architecture
+│   ├── rapport_powerbi.pdf        # Export du rapport Power BI
+│   └── SALMON_Florent_presentation_122026.pdf  # Support de soutenance
 ├── sql/
 │   ├── postgre_tables.sql         # Tables et paramètres
 │   └── views.sql                  # Vues de calcul des avantages
@@ -77,6 +81,8 @@ Le projet :
 
 ## Architecture
 
+![Architecture du projet](docs/architecture.png)
+
 Le projet repose sur deux flux qui alimentent une même base PostgreSQL.
 
 **Batch, orchestré par Airflow.** Chaque nuit, le DAG `employees_pipeline` lit les fichiers RH et sportifs,
@@ -97,6 +103,13 @@ les messages dans Redpanda Console.
 
 ## Résultats
 
+Le rapport Power BI lit les vues SQL et ne fait aucun calcul métier : un paramètre modifié en base s'applique dès l'actualisation.
+
+- **Synthèse** : coût global des avantages, éligibles et paramètres en vigueur.
+- **Prime sportive** : éligibles, coût par BU, moyens de transport et déclarations à vérifier.
+- **Bien-être** : éligibles, journées accordées et activités par sport et par mois.
+
+Rapport complet : [docs/rapport_powerbi.pdf](docs/rapport_powerbi.pdf)
 
 ## Installation
 
@@ -104,7 +117,7 @@ les messages dans Redpanda Console.
 
 - Docker
 - Git
-- Python
+- Python 3.12 ou supérieur
 - Power BI Desktop
 - Une clé API Google Maps (Routes API)
 - Un webhook Slack
@@ -152,6 +165,7 @@ docker exec -i p12_postgres psql -U p12_admin -d sport_data < sql/views.sql
 
 ```bash
 docker compose up -d --build
+docker exec p12_redpanda rpk topic create activites
 ```
 
 | Service | Adresse |
