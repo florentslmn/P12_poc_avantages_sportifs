@@ -12,7 +12,7 @@ REQUIRED_FIELDS = ("event_id", "id_salarie", "type_activite", "date_debut", "dat
 
 
 def _brokers() -> str:
-    return os.environ.get("REDPANDA_BROKERS", "localhost:19092")
+    return os.environ.get("REDPANDA_BROKERS", "127.0.0.1:19092")
 
 
 def get_producer() -> Producer:
